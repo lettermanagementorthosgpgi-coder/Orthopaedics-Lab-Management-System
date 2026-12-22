@@ -1,95 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Orthopaedics Lab Management System — interface prototype">
-<title>Orthopaedics Lab | Management Prototype</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orthopaedics Lab Management System</title>
 <style>
-:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182230;background:#f3f6fa;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0}.top{background:#102a43;color:#fff;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:750}.sub{font-size:12px;color:#c8d8e8;margin-top:4px}.demo{font-size:12px;background:#ffe8b3;color:#674400;padding:7px 10px;border-radius:20px;font-weight:700}
-.wrap{max-width:1200px;margin:24px auto;padding:0 18px}.notice{background:#fff7df;border:1px solid #f0d58b;border-radius:12px;padding:14px 16px;margin-bottom:18px;color:#5b4819;font-size:13px;line-height:1.5}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.roles{display:flex;gap:8px;flex-wrap:wrap}
-button,select,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:#1769aa;color:white;cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}button.secondary{background:#e6edf4;color:#243b53}button.green{background:#16835d}button.red{background:#b83a3a}.role.active{background:#102a43;color:#fff}
-h1{font-size:25px;margin:0 0 5px}h2{font-size:17px;margin:0 0 14px}.muted{color:#627d98;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid #e1e8ef;border-radius:14px;padding:18px;box-shadow:0 3px 12px #102a4309}.metric{font-size:28px;font-weight:750;margin:8px 0}.metric-label{font-size:13px;color:#627d98}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:16px}.side{background:#fff;border:1px solid #e1e8ef;border-radius:14px;padding:10px;height:max-content}.side button{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:#334e68}.side button.active{background:#e8f2fb;color:#075985}
-.panel{min-width:0}.panelhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8edf2;vertical-align:top}th{color:#486581;font-weight:700;background:#f8fafc}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334e68}.field.full{grid-column:1/-1}input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:8px;padding:10px;background:#fff;color:#182230}textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e9f5ee;color:#17633d}.pending{background:#fff2d9;color:#815500}.rejected{background:#fce8e8;color:#9b2929}
-.empty{padding:24px;text-align:center;color:#627d98;font-size:13px}.section{margin-top:16px}.footer{text-align:center;color:#829ab1;font-size:12px;padding:26px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto}.side button{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}table{min-width:620px}.tablewrap{overflow:auto}}
-</style>
-</head>
+:root{font-family:Arial,sans-serif;color:#172b3a;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.top{background:#102a43;color:white;padding:24px 6vw}.top strong{font-size:22px}.top p{color:#c8d8e8;margin:8px 0 0}.wrap{max-width:850px;margin:42px auto;padding:0 18px}.card{background:white;border:1px solid #e1e8ef;border-radius:16px;padding:26px;box-shadow:0 5px 22px #102a430d}h1{font-size:26px;margin:0 0 10px}.muted{color:#627d98;line-height:1.6}.steps{line-height:1.9;padding-left:22px}.pill{display:inline-block;background:#e8f2fb;color:#075985;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:bold}.foot{text-align:center;color:#829ab1;font-size:12px;margin:26px}
+</style></head>
 <body>
-<header class="top"><div><div class="brand">Orthopaedics Lab Management</div><div class="sub">Lab access · Key control · Equipment · Daily logbook</div></div><span class="demo">DEMO PROTOTYPE — NOT FOR REAL RECORDS</span></header>
-<main class="wrap">
-<div class="notice"><strong>Prototype notice:</strong> This is a front-end demonstration only. It has no secure login, server, shared database, or private record storage. Demo entries remain in this page's memory and are cleared when the page reloads. Do not enter real names, passwords, patient information, or confidential data.</div>
-<div class="toolbar"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="pageSub">Select a role to explore the proposed workflow.</div></div><div class="roles"><button class="role active" data-role="admin">Admin / In-charge</button><button class="role secondary" data-role="hod">HoD</button><button class="role secondary" data-role="doctor">Doctor</button></div></div>
-<div class="layout"><nav class="side" id="nav"></nav><section class="panel" id="content" aria-live="polite"></section></div>
-<div class="footer">Orthopaedics Lab Management System · Independent prototype repository</div>
-</main>
-<script>
-const equipment=[
- {id:"EQ-01",name:"Training Equipment 1",model:"To be entered",serial:"To be entered",status:"Available"},
- {id:"EQ-02",name:"Training Equipment 2",model:"To be entered",serial:"To be entered",status:"Available"},
- {id:"EQ-03",name:"Training Equipment 3",model:"To be entered",serial:"To be entered",status:"Available"}
-];
-let role="admin", page="overview", requests=[], entries=[], logs=[];
-const menus={
- admin:[["overview","Overview"],["key","Key issue / return"],["equipment","Equipment inventory"],["doctors","Doctor register"],["records","All activity"]],
- hod:[["requests","Key requests"],["entries","Lab entry register"]],
- doctor:[["entry","Register lab entry"],["request","Request lab key"],["logbook","My daily logbook"],["history","My history"]]
-};
-const el=id=>document.getElementById(id);
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function setRole(r){role=r;page=menus[r][0][0];document.querySelectorAll(".role").forEach(b=>{b.classList.toggle("active",b.dataset.role===r);b.classList.toggle("secondary",b.dataset.role!==r)});render();}
-function go(p){page=p;render();}
-function status(s){return '<span class="status '+(s==="Pending"?"pending":s==="Rejected"?"rejected":"")+'">'+esc(s)+'</span>';}
-function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td colspan="'+headers.length+'" class="empty">No demo records yet.</td></tr>')+'</tbody></table></div>';}
-function field(label,name,placeholder="",type="text",full=false){return '<label class="field '+(full?"full":"")+'">'+label+'<input name="'+name+'" type="'+type+'" placeholder="'+placeholder+'" required></label>';}
-function equipmentOptions(){return equipment.map(e=>'<option value="'+e.id+'">'+e.id+' — '+e.name+'</option>').join("");}
-function render(){
- el("nav").innerHTML=menus[role].map(([id,label])=>'<button class="'+(page===id?"active":"")+'" onclick="go(\''+id+'\')">'+label+'</button>').join("");
- const titles={overview:"Overview",key:"Key issue / return",equipment:"Equipment inventory",doctors:"Doctor register",records:"All activity",requests:"Key requests",entries:"Lab entry register",entry:"Register lab entry",request:"Request lab key",logbook:"My daily logbook",history:"My history"};
- el("pageTitle").textContent=titles[page]||"Dashboard";
- el("pageSub").textContent=role==="admin"?"Admin / Lab In-charge demonstration view":role==="hod"?"Head of Department demonstration view":"Doctor demonstration view";
- const pending=requests.filter(x=>x.status==="Pending").length;
- let out="";
- if(page==="overview"){
-  out='<div class="grid"><div class="card"><div class="metric">'+equipment.length+'</div><div class="metric-label">Training equipment items</div></div><div class="card"><div class="metric">'+pending+'</div><div class="metric-label">Pending key requests</div></div><div class="card"><div class="metric">'+entries.length+'</div><div class="metric-label">Demo lab-entry records</div></div></div><div class="card section"><h2>Proposed workflow</h2><ol><li>Doctor registers each lab visit.</li><li>Doctor submits a key request to the HoD.</li><li>HoD approves or rejects the request.</li><li>Lab In-charge records physical key handover.</li><li>On return, Lab In-charge confirms the key return.</li><li>Doctor records daily training and equipment use.</li></ol></div>';
- }else if(page==="equipment"){
-  out='<div class="card"><div class="panelhead"><h2>Equipment inventory</h2><span class="muted">Three configured placeholders</span></div>'+table(["ID","Equipment","Model / Serial","Status"],equipment.map(e=>'<tr><td>'+e.id+'</td><td>'+e.name+'</td><td>'+e.model+' / '+e.serial+'</td><td>'+status(e.status)+'</td></tr>'))+'<p class="muted">Replace placeholder names, model and serial details after the real inventory is confirmed.</p></div>';
- }else if(page==="key"){
-  out='<div class="card"><h2>Physical key control</h2><p class="muted">Prototype action only; no real key handover is recorded.</p><form id="keyForm" class="formgrid">'+field("Doctor / recipient","person","Demo name")+field("Action","action","","text")+'<div class="field full"><label>Action</label><select name="action"><option>Key issued</option><option>Key returned</option></select></div><div class="field full"><label>Note</label><textarea name="note" placeholder="Optional demo note"></textarea></div></form><div class="actions"><button onclick="saveKey()">Add demo event</button></div><div class="section">'+table(["Person","Action","Note"],logs.filter(x=>x.kind==="key").map(x=>'<tr><td>'+esc(x.person)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.note)+'</td></tr>'))+'</div></div>';
- }else if(page==="requests"||page==="request"){
-  out='<div class="card"><h2>'+ (page==="request"?"Submit a demo key request":"Review key requests")+'</h2>';
-  if(page==="request")out+='<form id="reqForm" class="formgrid">'+field("Demo doctor name","person","Name")+'<label class="field">Requested date<input name="date" type="date" required></label><label class="field full">Purpose<textarea name="purpose" required placeholder="Training / lab work"></textarea></label></form><div class="actions"><button onclick="submitRequest()">Submit demo request</button></div>';
-  else out+=table(["Doctor","Date","Purpose","Status","Decision"],requests.map((x,i)=>'<tr><td>'+esc(x.person)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.purpose)+'</td><td>'+status(x.status)+'</td><td>'+(x.status==="Pending"?'<button class="green" onclick="decide('+i+',\'Approved\')">Approve</button> <button class="red" onclick="decide('+i+',\'Rejected\')">Reject</button>':'—')+'</td></tr>'));
-  out+='</div>';
- }else if(page==="entry"){
-  out='<div class="card"><h2>Lab entry registration</h2><form id="entryForm" class="formgrid">'+field("Demo doctor name","person","Name")+'<label class="field">Visit date<input name="date" type="date" required></label><label class="field">Equipment planned<select name="equipment"><option value="">Select equipment</option>'+equipmentOptions()+'</select></label><label class="field">Entry time<input name="time" type="time"></label></form><div class="actions"><button onclick="submitEntry()">Register demo entry</button></div></div>';
- }else if(page==="entries"){
-  out='<div class="card"><h2>Lab entry register</h2>'+table(["Doctor","Date","Equipment","Time"],entries.map(x=>'<tr><td>'+esc(x.person)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.equipment||"—")+'</td><td>'+esc(x.time||"—")+'</td></tr>'))+'</div>';
- }else if(page==="logbook"){
-  out='<div class="card"><h2>Daily logbook entry</h2><form id="logForm" class="formgrid">'+field("Demo doctor name","person","Name")+'<label class="field">Date<input name="date" type="date" required></label><label class="field">Equipment used<select name="equipment"><option value="">Select equipment</option>'+equipmentOptions()+'</select></label><label class="field">Duration (minutes)<input name="duration" type="number" min="0" placeholder="e.g. 45"></label><label class="field full">Work / training performed<textarea name="work" required placeholder="Describe the activity (do not enter patient data)"></textarea></label></form><div class="actions"><button onclick="submitLog()">Save demo log entry</button></div></div><div class="card section"><h2>Demo logbook entries</h2>'+table(["Date","Doctor","Equipment","Duration","Work"],logs.filter(x=>x.kind==="daily").map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.person)+'</td><td>'+esc(x.equipment||"—")+'</td><td>'+esc(x.duration||"—")+'</td><td>'+esc(x.work)+'</td></tr>'))+'</div>';
- }else if(page==="history"||page==="records"){
-  out='<div class="card"><h2>'+ (page==="history"?"My demo history":"All demo activity")+'</h2>'+table(["Type","Date","Details"],logs.map(x=>'<tr><td>'+esc(x.kind)+'</td><td>'+esc(x.date||"—")+'</td><td>'+esc(x.person||"")+' '+esc(x.action||x.work||x.note||"")+'</td></tr>'))+'</div>';
- }else if(page==="doctors"){
-  out='<div class="card"><h2>Doctor register — design placeholder</h2><p class="muted">In the production system, Admin would create, activate, suspend and assign individual doctor accounts. No credentials are collected in this prototype.</p></div>';
- }
- el("content").innerHTML=out;
-}
-function formData(id){return Object.fromEntries(new FormData(el(id)).entries());}
-function submitRequest(){const f=formData("reqForm");if(!f.person||!f.date||!f.purpose)return alert("Please complete the required fields.");requests.push({...f,status:"Pending"});alert("Demo request added.");render();}
-function decide(i,s){requests[i].status=s;alert("Demo request marked "+s+".");render();}
-function submitEntry(){const f=formData("entryForm");if(!f.person||!f.date)return alert("Please complete the required fields.");entries.push(f);logs.push({kind:"entry",...f});alert("Demo entry registered.");render();}
-function submitLog(){const f=formData("logForm");if(!f.person||!f.date||!f.work)return alert("Please complete the required fields.");logs.push({kind:"daily",...f});alert("Demo log entry saved in page memory.");render();}
-function saveKey(){const f=formData("keyForm");if(!f.person||!f.action)return alert("Please complete the fields.");logs.push({kind:"key",...f,date:new Date().toISOString().slice(0,10)});alert("Demo event added.");render();}
-document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>setRole(b.dataset.role)));
-render();
-</script>
-</body>
-</html>
+<header class="top"><strong>Orthopaedics Lab Management System</strong><p>Lab entry · Key approvals · Equipment inventory · Daily logbook</p></header>
+<main class="wrap"><section class="card">
+<span class="pill">APPLICATION SETUP</span>
+<h1>Lab Management Portal</h1>
+<p class="muted">The working application is being connected to its Google Apps Script backend. Once the Lab In-charge completes the one-time deployment, doctors will use their individual access links and HoD/Admin will use their designated access codes.</p>
+<h2>What this system manages</h2>
+<ul class="steps"><li>Doctor lab-entry registration before key request</li><li>HoD approval or rejection of key requests</li><li>Physical key issue and return confirmation by Lab In-charge</li><li>Three-item training equipment inventory</li><li>Individual doctor daily logbooks and shared audit records</li></ul>
+<p class="muted"><strong>For Lab In-charge:</strong> Follow the one-time setup guide in the repository README. After the web app is deployed, open its Google Apps Script URL to manage the system. This GitHub page will be connected to that URL after deployment.</p>
+</section><div class="foot">Orthopaedics Lab Management System · Source maintained in GitHub</div></main>
+</body></html>

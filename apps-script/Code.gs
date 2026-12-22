@@ -53,7 +53,7 @@ function setupSystem() {
 }
 
 function makePin_() {
-  return String(Math.floor(100000 + Math.random() * 900000));
+  return Utilities.getUuid().replace(/-/g,"").slice(0,20);
 }
 function db_() {
   const id = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
@@ -144,8 +144,10 @@ function doctorSubmitEntry(token, date, time, purpose) {
 function doctorRequestKey(token, entryId, date, purpose) {
   const d=doctorByToken_(token);
   if(!date || !purpose) throw new Error("Date and purpose are required.");
+  const entry = rows_("Entries").find(r => String(r[1]) === String(d.id) && dateText_(r[3]) === String(date));
+  if (!entry) throw new Error("Please register your lab entry for this date before requesting the key.");
   const reqId=id_();
-  append_("Requests",[reqId,d.id,d.name,entryId||"",date,purpose,"Pending","","","",""]);
+  append_("Requests",[reqId,d.id,d.name,entry[0],date,purpose,"Pending","","","",""]);
   audit_("Doctor",d.name,"Key requested",reqId,purpose);
   return {ok:true,requestId:reqId};
 }

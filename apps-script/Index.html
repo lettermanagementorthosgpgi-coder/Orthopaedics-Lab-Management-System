@@ -11,8 +11,8 @@
 <h1>Open your workspace</h1><p class="muted">Choose your role. Doctors should use the personal link issued by Lab In-charge.</p>
 <div class="grid">
 <div><h2>Doctor</h2><p class="muted">Open your personal link to enter lab visits and daily logbook.</p><button onclick="showDoctor()">Continue as Doctor</button></div>
-<div><h2>HoD</h2><label>HoD PIN<input id="hodPin" type="password" inputmode="numeric" placeholder="Enter HoD PIN"></label><button onclick="hodLogin()">HoD Login</button></div>
-<div><h2>Admin / Lab In-charge</h2><label>Admin PIN<input id="adminPin" type="password" inputmode="numeric" placeholder="Enter Admin PIN"></label><button onclick="adminLogin()">Admin Login</button></div>
+<div><h2>HoD</h2><label>HoD PIN<input id="hodPin" type="password" autocomplete="current-password" placeholder="Enter HoD PIN"></label><button onclick="hodLogin()">HoD Login</button></div>
+<div><h2>Admin / Lab In-charge</h2><label>Admin PIN<input id="adminPin" type="password" autocomplete="current-password" placeholder="Enter Admin PIN"></label><button onclick="adminLogin()">Admin Login</button></div>
 </div></section>
 <section id="app" class="hidden"><div class="row"><div style="flex:1"><h1 id="heading">Workspace</h1><div class="muted" id="subheading"></div></div><button class="alt" onclick="logout()">Sign out</button></div><div id="tabs" class="tabs"></div><div id="view"></div></section>
 </main>
